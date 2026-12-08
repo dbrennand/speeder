@@ -1,4 +1,4 @@
-FROM golang:alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 as build
+FROM golang:alpine@sha256:d2a2953d97dbb8118f3cb2bb1e6984f85449b4439aca1be3a0882f2df21af8c3 as build
 # Set working directory
 WORKDIR /
 # Required to clone the librespeed/speedtest-cli repo and install GCC to build the CLI

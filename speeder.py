@@ -22,13 +22,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
-from influxdb_client.client.write_api import SYNCHRONOUS
-from influxdb_client import InfluxDBClient
-from loguru import logger
-import subprocess
-import os
 import json
+import os
+import subprocess
+import sys
 import time
+
+from influxdb_client import InfluxDBClient
+from influxdb_client.client.write_api import SYNCHRONOUS
+from loguru import logger
 
 __version__ = "2.1.0"
 
@@ -36,11 +38,11 @@ logger.debug(f"Starting speeder version: {__version__}.")
 
 # Retrieve environment variables
 SPEEDER_SPEEDTEST_INTERVAL = int(
-    os.environ.get("SPEEDER_SPEEDTEST_INTERVAL", 300)
+    os.environ.get("SPEEDER_SPEEDTEST_INTERVAL", "300")
 )  # 5 minutes
 SPEEDER_SPEEDTEST_SERVER_ID = os.environ.get("SPEEDER_SPEEDTEST_SERVER_ID", "")
 SPEEDER_INFLUXDB_HOST = os.environ.get("SPEEDER_INFLUXDB_HOST", "influxdb")
-SPEEDER_INFLUXDB_PORT = int(os.environ.get("SPEEDER_INFLUXDB_PORT", 8086))
+SPEEDER_INFLUXDB_PORT = int(os.environ.get("SPEEDER_INFLUXDB_PORT", "8086"))
 SPEEDER_INFLUXDB_TOKEN = os.environ.get("SPEEDER_INFLUXDB_TOKEN", "speeder!")
 SPEEDER_INFLUXDB_ORG = os.environ.get("SPEEDER_INFLUXDB_ORG", "speeder")
 SPEEDER_INFLUXDB_BUCKET = os.environ.get("SPEEDER_INFLUXDB_BUCKET", "speeder")
@@ -50,9 +52,11 @@ if not SPEEDER_SPEEDTEST_SERVER_ID:
     logger.debug(
         "SPEEDER_SPEEDTEST_SERVER_ID environment variable has no server IDs. Choose from the list below and set the environment variable."
     )
-    servers = subprocess.run(["/librespeed", "--list"], capture_output=True, text=True)
+    servers = subprocess.run(
+        ["/librespeed", "--list"], capture_output=True, text=True, check=False
+    )
     logger.debug(servers.stdout)
-    exit(1)
+    sys.exit(1)
 else:
     # Create list from comma separated string of server IDs
     SPEEDER_SPEEDTEST_SERVER_IDs = SPEEDER_SPEEDTEST_SERVER_ID.split(",")
@@ -81,6 +85,7 @@ with InfluxDBClient(
                 ],
                 capture_output=True,
                 text=True,
+                check=False,
             )
             # Check if the speedtest failed
             if result.returncode != 0:

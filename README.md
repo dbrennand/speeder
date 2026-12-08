@@ -47,7 +47,7 @@ The [speeder](speeder.py) script is configured using the below environment varia
 
 # Docker Compose Stack - InfluxDB and Grafana
 
-The [docker-compose.yml](docker-compose.yml) file in this repository will deploy speeder, InfluxDB `2.8` and Grafana `12.3.1` containers. Grafana will be provisioned with InfluxDB as the [data source](grafana-config/datasources/datasource.yml) and the pre-created [dashboard](grafana-config/dashboards/dashboard.json):
+The [docker-compose.yml](docker-compose.yml) file in this repository will deploy speeder, InfluxDB `2.9.1` and Grafana `13.3.3` containers. Grafana will be provisioned with InfluxDB as the [data source](grafana-config/datasources/datasource.yml) and the pre-created [dashboard](grafana-config/dashboards/dashboard.json):
 
 ![Dashboard](images/dashboard.png)
 

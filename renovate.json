@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["dockerfile"],
+      "matchDatasources": ["docker"],
+      "pinDigests": true
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["influxdb"],
+      "allowedVersions": "<3"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update InfluxDB image tag",
+      "managerFilePatterns": ["/^\\.env$/"],
+      "matchStrings": ["INFLUXDB_IMAGE_TAG=(?<currentValue>[^\\s]+)"],
+      "depNameTemplate": "influxdb",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Update Grafana image tag",
+      "managerFilePatterns": ["/^\\.env$/"],
+      "matchStrings": ["GRAFANA_IMAGE_TAG=(?<currentValue>[^\\s]+)"],
+      "depNameTemplate": "grafana/grafana",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Update LibreSpeed CLI release",
+      "managerFilePatterns": ["/^dockerfile$/"],
+      "matchStrings": [
+        "# renovate: datasource=github-releases depName=librespeed/speedtest-cli\\s+RUN git clone --branch (?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+) https://github\\.com/librespeed/speedtest-cli\\.git"
+      ],
+      "depNameTemplate": "librespeed/speedtest-cli",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ WORKDIR /speedtest-cli
 # Build the librespeed CLI binary
 RUN go build -o librespeed main.go
 
-FROM ghcr.io/astral-sh/uv:python3.13-alpine@sha256:8d426e70ae19a7def674e86256c2eab0771f079b613932431667b1552fb284f9
+FROM ghcr.io/astral-sh/uv:python3.13-alpine@sha256:d345e98c59fd42fe68130a5672fb6ecbc05aa81ef9ba64ba26297e4fed9b0360
 COPY pyproject.toml /
 COPY uv.lock /
 COPY speeder.py /

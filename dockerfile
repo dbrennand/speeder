@@ -5,7 +5,7 @@ WORKDIR /
 RUN apk add --no-cache git build-base
 # Clone the librespeed/speedtest-cli repo
 # renovate: datasource=github-releases depName=librespeed/speedtest-cli
-RUN git clone --branch v1.0.15 https://github.com/librespeed/speedtest-cli.git
+RUN git clone --branch v1.0.16 https://github.com/librespeed/speedtest-cli.git
 WORKDIR /speedtest-cli
 # Build the librespeed CLI binary
 RUN go build -o librespeed main.go
